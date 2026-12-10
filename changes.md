@@ -1,3 +1,7 @@
+## 2.0.9 backport
+
+- fix Leaf Spawners feature being broken for almost 2 years 😱
+
 ## 2.0.7
 
 - fix crash issue with Bloom
