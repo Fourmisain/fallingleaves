@@ -21,7 +21,7 @@ public class MixinConfig implements IMixinConfigPlugin {
 		// we can't use CONFIG here since it'll load Identifier too early, we thus manually load leafSpawners
 		List leafSpawners = List.of();
 		try {
-			GsonConfigHelper gsonHelper = new GsonConfigHelper(FallingLeavesClient.MOD_ID);
+			GsonConfigHelper gsonHelper = new GsonConfigHelper("fallingleaves2");
 			if (gsonHelper.exists()) {
 				Map config = gsonHelper.load(Map.class);
 				if (config.get("leafSpawners") != null) {
