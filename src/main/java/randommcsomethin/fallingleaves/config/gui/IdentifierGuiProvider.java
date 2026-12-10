@@ -7,6 +7,7 @@ import me.shedaniel.clothconfig2.api.AbstractConfigListEntry;
 import me.shedaniel.clothconfig2.api.ConfigEntryBuilder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+
 import java.lang.reflect.Field;
 import java.util.Collections;
 import java.util.List;

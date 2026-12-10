@@ -11,5 +11,5 @@ import java.util.Map;
 @Mixin(ParticleResources.class)
 public interface ParticleResourcesAccessor {
 	@Accessor
-	Map<Identifier, MutableSpriteSet> getSpriteSets();
+	Map<Identifier, MutableSpriteSet> getSPRITE_SETS();
 }

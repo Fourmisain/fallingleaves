@@ -52,7 +52,7 @@ public class LeafUtil {
     private static final RandomSource renderRandom = RandomSource.createThreadLocalInstance();
 
     public static SpriteSet getSpriteProvider(Identifier spriteId) {
-        return((ParticleResourcesAccessor) ((ParticleEngineAccessor) Minecraft.getInstance().particleEngine).getResourceManager()).getSpriteSets().get(spriteId);
+        return((ParticleResourcesAccessor) ((ParticleEngineAccessor) Minecraft.getInstance().particleEngine).getResourceManager()).getSPRITE_SETS().get(spriteId);
     }
 
     public static float getModifiedSpawnChance(BlockPos pos, BlockState state, LeafSettingsEntry leafSettings) {
