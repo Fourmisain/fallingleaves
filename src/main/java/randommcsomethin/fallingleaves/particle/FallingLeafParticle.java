@@ -26,8 +26,8 @@ import java.util.List;
 
 import static randommcsomethin.fallingleaves.FallingLeavesClient.id;
 import static randommcsomethin.fallingleaves.init.Config.CONFIG;
-import static randommcsomethin.fallingleaves.util.LeafUtil.CHERRY_LEAVES_PARTICLE_ID;
-import static randommcsomethin.fallingleaves.util.LeafUtil.TINTED_LEAVES_PARTICLE_ID;
+import static randommcsomethin.fallingleaves.util.LeafUtil.CHERRY_LEAVES_PARTICLE_KEY;
+import static randommcsomethin.fallingleaves.util.LeafUtil.TINTED_LEAVES_PARTICLE_KEY;
 
 public class FallingLeafParticle extends SingleQuadParticle {
 
@@ -250,7 +250,7 @@ public class FallingLeafParticle extends SingleQuadParticle {
 
             if (particleType == Leaves.FALLING_CHERRY) {
                 // use vanilla textures
-                customSpriteProvider = LeafUtil.getSpriteProvider(CHERRY_LEAVES_PARTICLE_ID);
+                customSpriteProvider = LeafUtil.getSpriteProvider(CHERRY_LEAVES_PARTICLE_KEY);
                 r = g = b = 1;
             } else if (particleType == Leaves.FALLING_SNOW) {
                 r = g = b = 1;
@@ -259,7 +259,7 @@ public class FallingLeafParticle extends SingleQuadParticle {
                 customSpriteProvider = Leaves.CUSTOM_LEAVES.get(id("block/%s/%s".formatted(blockId.getNamespace(), blockId.getPath())));
 
                 if (CONFIG.useVanillaTextures && particleType == Leaves.FALLING_LEAF && customSpriteProvider == null) {
-                    customSpriteProvider = LeafUtil.getSpriteProvider(TINTED_LEAVES_PARTICLE_ID);
+                    customSpriteProvider = LeafUtil.getSpriteProvider(TINTED_LEAVES_PARTICLE_KEY);
                 }
 
                 double[] color = LeafUtil.getBlockTextureColor(parameters.getState(), level, BlockPos.containing(x, y, z));

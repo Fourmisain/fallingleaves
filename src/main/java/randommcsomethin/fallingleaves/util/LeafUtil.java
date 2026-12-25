@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
+import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
@@ -16,6 +17,7 @@ import net.minecraft.core.Vec3i;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.npc.villager.VillagerType;
@@ -39,6 +41,7 @@ import java.util.Objects;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+import static net.minecraft.client.core.registries.ClientRegistries.PARTICLE_PROVIDER;
 import static randommcsomethin.fallingleaves.FallingLeavesClient.LOGGER;
 import static randommcsomethin.fallingleaves.init.Config.CONFIG;
 import static randommcsomethin.fallingleaves.particle.ParticleImplementation.VANILLA;
@@ -49,10 +52,14 @@ public class LeafUtil {
     public static final Identifier CHERRY_LEAVES_PARTICLE_ID = Identifier.withDefaultNamespace("cherry_leaves");
     public static final Identifier PALE_OAK_LEAVES_PARTICLE_ID = Identifier.withDefaultNamespace("pale_oak_leaves");
 
+    public static final ResourceKey<ParticleProvider<?>> TINTED_LEAVES_PARTICLE_KEY = ResourceKey.create(PARTICLE_PROVIDER, TINTED_LEAVES_PARTICLE_ID);
+    public static final ResourceKey<ParticleProvider<?>> CHERRY_LEAVES_PARTICLE_KEY = ResourceKey.create(PARTICLE_PROVIDER, CHERRY_LEAVES_PARTICLE_ID);
+    public static final ResourceKey<ParticleProvider<?>> PALE_OAK_LEAVES_PARTICLE_KEY = ResourceKey.create(PARTICLE_PROVIDER, PALE_OAK_LEAVES_PARTICLE_ID);
+
     private static final RandomSource renderRandom = RandomSource.createThreadLocalInstance();
 
-    public static SpriteSet getSpriteProvider(Identifier spriteId) {
-        return((ParticleResourcesAccessor) ((ParticleEngineAccessor) Minecraft.getInstance().particleEngine).getResourceManager()).getSPRITE_SETS().get(spriteId);
+    public static SpriteSet getSpriteProvider(ResourceKey<ParticleProvider<?>> spriteKey) {
+        return ((ParticleResourcesAccessor) ((ParticleEngineAccessor) Minecraft.getInstance().particleEngine).getResourceManager()).getSPRITE_SETS().get(spriteKey);
     }
 
     public static float getModifiedSpawnChance(BlockPos pos, BlockState state, LeafSettingsEntry leafSettings) {
