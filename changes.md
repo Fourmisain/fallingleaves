@@ -1,3 +1,7 @@
+## 2.0.10
+
+- fix vanilla textures not working and cherry implementation crashing
+
 ## 2.0.9
 
 - port to 26.4
